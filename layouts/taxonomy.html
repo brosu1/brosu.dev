@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <ul class="tags">
+    {{ range .Pages.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a> <small>({{ len .Pages }})</small></li>
+    {{ end }}
+  </ul>
+{{ end }}

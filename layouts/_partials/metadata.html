@@ -1,0 +1,15 @@
+{{- if or (not .Date.IsZero) .Params.tags }}
+  <div class="metadata">
+    {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    {{- end }}
+    {{- if and (not .Date.IsZero) .Params.tags }} &mdash;&nbsp;{{ end }}
+    {{- with .GetTerms "tags" }}
+      <ul class="tags">
+        {{- range . }}
+          <li><a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a></li>
+        {{- end }}
+      </ul>
+    {{- end }}
+  </div>
+{{- end }}

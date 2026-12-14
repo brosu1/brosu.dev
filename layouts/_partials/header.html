@@ -1,0 +1,9 @@
+<header>
+  <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <nav>
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+    {{ partial "theme-switch.html" . }}
+  </nav>
+</header>

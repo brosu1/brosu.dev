@@ -1,0 +1,18 @@
+{{- /* bundle/assets raster images: webp at 2x content width + dimensions; others as-is */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $img = or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) -}}
+{{- end -}}
+<figure>
+  {{- if and $img (in (slice "image/png" "image/jpeg") $img.MediaType.Type) -}}
+    {{- $w := math.Min $img.Width 1520 | int -}}
+    {{- $img = $img.Process (printf "resize %dx webp" $w) }}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+  {{- else }}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+  {{- end }}
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

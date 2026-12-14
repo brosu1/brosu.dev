@@ -1,0 +1,32 @@
+baseURL = "https://brosu.dev/"
+title = "brosu's blog"
+locale = "en-US"
+enableRobotsTXT = true
+
+[params]
+  description = "Notes and writeups"
+  author = "Tyler Waddell"
+  goatcounter = "brosu"  # site code: <code>.goatcounter.com
+  github = "https://github.com/brosu1"
+  linkedin = "https://linkedin.com/in/waddell-tyler"
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 10
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30
+
+[markup.highlight]
+  noClasses = false  # colors come from assets/css/syntax.css
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false  # <figure> from render-image isn't valid inside <p>

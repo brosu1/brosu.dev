@@ -1,0 +1,38 @@
+<div class="theme-switch" role="radiogroup" aria-label="Color theme">
+  <input type="radio" name="theme" id="theme-dark" value="dark">
+  <label for="theme-dark" title="Dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+  </label>
+  <input type="radio" name="theme" id="theme-auto" value="auto">
+  <label for="theme-auto" title="Browser default">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <clipPath id="ts-tl"><path d="M0 0H24L0 24z"/></clipPath>
+      <clipPath id="ts-br"><path d="M24 0V24H0z"/></clipPath>
+      <path clip-path="url(#ts-tl)" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      <g clip-path="url(#ts-br)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g>
+      <path d="M22 2L2 22"/>
+    </svg>
+  </label>
+  <input type="radio" name="theme" id="theme-light" value="light">
+  <label for="theme-light" title="Light">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  </label>
+  <span class="knob"></span>
+</div>
+<script>
+(() => {
+  const root = document.documentElement;
+  document.getElementById("theme-" + (root.dataset.theme || "auto")).checked = true;
+  for (const r of document.querySelectorAll("input[name=theme]")) {
+    r.addEventListener("change", () => {
+      if (r.value === "auto") {
+        delete root.dataset.theme;
+        localStorage.removeItem("theme");
+      } else {
+        root.dataset.theme = r.value;
+        localStorage.setItem("theme", r.value);
+      }
+    });
+  }
+})();
+</script>

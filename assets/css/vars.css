@@ -1,0 +1,29 @@
+/* light-dark() follows color-scheme; data-theme pins it */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --bg: light-dark(#eee8d5, #1c1c1c);
+  --fg: light-dark(#2b2b2b, #d0d0d0);
+  --fg2: light-dark(#6f6a5c, #8a8a8a);
+  --link: var(--accent);
+  --accent: light-dark(#4078f2, #4fa6ed);  /* same as --c-blue */
+  --border: light-dark(#d6cfb8, #333);
+
+  /* code: onedark light / onedark darker */
+  --code-bg: light-dark(#fdf6e3, #1f1f1f);
+  --code-hl: light-dark(#f0e9d2, #2c2c2c);
+  --c-fg: light-dark(#383a42, #a0a8b7);
+  --c-grey: light-dark(#a0a1a7, #535965);
+  --c-lgrey: light-dark(#818387, #7a818e);
+  --c-red: light-dark(#e45649, #e55561);
+  --c-green: light-dark(#50a14f, #8ebd6b);
+  --c-yellow: light-dark(#986801, #e2b86b);
+  --c-orange: light-dark(#c18401, #cc9057);
+  --c-blue: light-dark(#4078f2, #4fa6ed);
+  --c-purple: light-dark(#a626a4, #bf68d9);
+  --c-cyan: light-dark(#0184bc, #48b0bd);
+
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}

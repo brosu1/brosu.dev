@@ -1,0 +1,4 @@
+{{ define "main" }}
+  {{ .Content }}
+  {{ partial "post-list.html" (.Paginate (where site.RegularPages "Section" "posts")) }}
+{{ end }}

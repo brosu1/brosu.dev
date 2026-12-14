@@ -1,0 +1,30 @@
+/* chroma classes mapped to onedark.nvim highlight groups */
+.chroma { color: var(--c-fg); background: var(--code-bg); }
+.chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+.chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; width: auto; }
+.chroma .ln, .chroma .lnt { color: var(--c-grey); margin-right: .4em; padding: 0 .4em; user-select: none; }
+.chroma .line { display: flex; }
+.chroma .hl { background: var(--code-hl); }
+.chroma .err { color: var(--c-red); }
+
+.chroma :is(.c, .ch, .cm, .c1, .cs) { color: var(--c-grey); font-style: italic; }
+.chroma :is(.cp, .cpf) { color: var(--c-purple); }
+.chroma :is(.k, .kd, .kn, .kp, .kr, .o, .ow) { color: var(--c-purple); }
+.chroma .kc { color: var(--c-orange); }
+.chroma .kt { color: var(--c-yellow); }
+.chroma :is(.n, .nx, .nv, .vc, .vg, .vi) { color: var(--c-fg); }
+.chroma :is(.nf, .fm) { color: var(--c-blue); }
+.chroma :is(.nc, .nn, .ne, .na) { color: var(--c-yellow); }
+.chroma :is(.nb, .no, .bp, .vm) { color: var(--c-orange); }
+.chroma :is(.nt, .nl) { color: var(--c-red); }
+.chroma :is(.nd, .py) { color: var(--c-cyan); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .sx, .s1, .ss) { color: var(--c-green); }
+.chroma :is(.se, .si, .sr) { color: var(--c-red); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo) { color: var(--c-orange); }
+.chroma .p { color: var(--c-lgrey); }
+.chroma .gd { color: var(--c-red); }
+.chroma .gi { color: var(--c-green); }
+.chroma :is(.gh, .gu) { color: var(--c-blue); font-weight: bold; }
+.chroma .ge { font-style: italic; }
+.chroma .gs { font-weight: bold; }
+

@@ -1,0 +1,21 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ (or .Description site.Params.description) | plainify }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{ end }}
+{{ partial "opengraph.html" . }}
+
+{{/* runs before paint to avoid a theme flash */}}
+<script>(t => { if (t === "light" || t === "dark") document.documentElement.dataset.theme = t })(localStorage.getItem("theme"))</script>
+
+{{ $css := slice (resources.Get "css/vars.css") (resources.Get "css/syntax.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+{{ partial "prefetch.html" . }}
+{{ $js := slice (resources.Get "js/prefetch.js") (resources.Get "js/copy.js") | resources.Concat "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ partial "analytics.html" . }}

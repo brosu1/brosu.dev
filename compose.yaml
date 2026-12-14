@@ -1,0 +1,18 @@
+services:
+  # live reload, drafts included: http://localhost:1313
+  dev:
+    image: ghcr.io/gohugoio/hugo:v0.170.1
+    command: server --bind 0.0.0.0 --buildDrafts --disableFastRender --noBuildLock --destination /tmp/public
+    environment:
+      HUGO_CACHEDIR: /tmp/hugo_cache
+      HUGO_RESOURCEDIR: /tmp/resources
+    volumes:
+      - .:/project:ro
+    ports:
+      - "1313:1313"
+
+  # minified production build behind nginx: http://localhost:8080
+  prod:
+    build: .
+    ports:
+      - "8080:80"

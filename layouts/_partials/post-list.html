@@ -1,0 +1,14 @@
+{{ range .Pages }}
+  <article>
+    <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+    {{ partial "metadata.html" . }}
+    <p>{{ with .Description }}{{ . | markdownify }}{{ else }}{{ .Summary | plainify | truncate 240 }}{{ end }}</p>
+  </article>
+{{ end }}
+{{ if gt .TotalPages 1 }}
+  <nav class="pager">
+    {{ with .Prev }}<a href="{{ .URL }}">&larr; Newer</a>{{ end }}
+    <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+    {{ with .Next }}<a href="{{ .URL }}">Older &rarr;</a>{{ end }}
+  </nav>
+{{ end }}
