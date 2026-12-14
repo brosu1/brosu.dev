@@ -1,0 +1,36 @@
+# Build with the flake toolchain and deploy to Cloudflare Pages (direct upload).
+# Secrets: CLOUDFLARE_API_TOKEN (Pages:Edit), CLOUDFLARE_ACCOUNT_ID
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+
+      - name: test
+        run: nix develop -c python3 -m unittest discover -s tests
+
+      - name: build
+        run: nix develop -c ./build.sh
+
+      - name: deploy
+        run: |
+          project=$(sed -n 's/^name = "\(.*\)"/\1/p' wrangler.toml)
+          nix develop -c wrangler pages project create "$project" --production-branch main 2>/dev/null || true
+          nix develop -c wrangler pages deploy --branch main

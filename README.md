@@ -13,7 +13,8 @@ Hugo site with custom layouts, hosted on Cloudflare Pages.
 
 Config: `baseURL` and `[params]` in `hugo.toml`.
 
-Cloudflare Pages: preset Hugo, build `./build.sh`, output `public`, env `HUGO_VERSION=0.170.1`.
+Deploy: pushes to main run `.github/workflows/deploy.yml`.
+Repo secrets: `CLOUDFLARE_API_TOKEN` (Pages:Edit), `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Highlighting
 
