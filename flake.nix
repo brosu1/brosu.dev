@@ -13,6 +13,7 @@
           packages = with pkgs; [
             hugo
             wrangler
+            (python3.withPackages (p: [ p.tree-sitter p.tree-sitter-language-pack ]))
           ];
         };
       });

@@ -3,3 +3,5 @@ public
 resources
 .hugo_build.lock
 result
+tools/__pycache__
+tests/__pycache__

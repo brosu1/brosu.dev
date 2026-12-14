@@ -3,5 +3,6 @@ resources/_gen/
 .hugo_build.lock
 .wrangler/
 result
+__pycache__/
 
 *.swp
