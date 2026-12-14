@@ -45,7 +45,9 @@ header a, footer p a {
 }
 
 header a:hover, footer p a:hover {
-  background: var(--accent);
+  text-decoration: none;  /* overrides body a:hover */
+  border-bottom-color: transparent;  /* keeps layout, hides underline */
+  background: var(--accent) padding-box;
   color: var(--bg);
 }
 
@@ -108,7 +110,7 @@ article { margin-top: 2em; }
 article:not(:last-of-type) { padding-bottom: 2em; border-bottom: 1px solid var(--fg2); }
 article h2 { margin-bottom: 0; }
 
-.metadata { margin: 1em 0; color: var(--fg2); }
+.metadata { display: flex; flex-wrap: wrap; gap: 1em; margin: 1em 0; color: var(--fg2); }
 
 .tags { display: inline-flex; flex-wrap: wrap; gap: .5em; margin: 0; padding: 0; list-style: none; }
 .tags a { color: var(--fg2); }
