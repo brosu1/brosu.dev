@@ -30,3 +30,6 @@ enableRobotsTXT = true
 
 [markup.goldmark.parser]
   wrapStandAloneImageWithinParagraph = false  # <figure> from render-image isn't valid inside <p>
+
+[markup.goldmark.renderer]
+  unsafe = true # allow inline html in posts
