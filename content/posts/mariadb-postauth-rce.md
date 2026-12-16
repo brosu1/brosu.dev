@@ -121,9 +121,11 @@ ucs2 text can be arbitrary 2-byte numbers which makes it an ideal payload carrie
 
 `DECODE_HISTOGRAM` is handled by `Item_func_decode_histogram::val_str` in `sql/item_strfunc.cc`
 
+The intended behavior of `DECODE_HISTOGRAM` for `JSON_HB` is to return the JSON histogram representation unchanged.
+
 This is the code for decoding a histogram up-until the return for the `JSON_HB` handling:
 
-Trace the return up through the handling of this feature
+Trace the return up through the handling of this feature to find the bug yourself
 
 ```C
 String *Item_func_decode_histogram::val_str(String *str)
@@ -158,7 +160,7 @@ String *Item_func_decode_histogram::val_str(String *str)
   }
 ```
 
-It is never assigned or handled, just returned. This feature never worked. Insetead, it returns a poitner to a string on teh stack. SELECT statements can read strings, including this one, info leaking any stale content.
+The string is never placed somewhere to handle properly. `res` is just a string pointer into tmp which remains on the stack of that function. SELECT statements can read strings, including this one, info leaking any content that happens to be on the stack at the time of the SELECT statement.
 
 ```sql
 SELECT HEX(CONCAT(
