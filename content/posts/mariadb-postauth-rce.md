@@ -9,7 +9,7 @@ description = "My first cve"
 
 Today two security advisories have been posted for MariaDb with CVSS [9.9](https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5) and [4.3](https://github.com/MariaDB/server/security/advisories/GHSA-fjrw-ffhw-j2cm)
 
-When chained, these two bugs get rull post-auth RCE on any MariaDb server for any user. The user needs no grants on any tables, the ability to login is sufficient to pwn the server. The 9.9 bug has existed in the codebase since **2003** when it was commited as [ebbc1dc13e7](https://github.com/MariaDB/server/commit/ebbc1dc13e7)
+When chained, these two bugs get full post-auth RCE on any MariaDb server for any user. The user needs no grants on any tables, the ability to login is sufficient to pwn the server. The 9.9 bug has existed in the codebase since **2003** when it was commited as [ebbc1dc13e7](https://github.com/MariaDB/server/commit/ebbc1dc13e7)
 
 These two bugs mark my first security bugs (the cve number is pending assignment), with several more in the pipelines on other projects pending disclosure.
 
