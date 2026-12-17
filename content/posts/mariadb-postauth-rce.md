@@ -7,9 +7,9 @@ description = "My first cve"
 
 # Overview
 
-Today two security advisories have been posted for MariaDb with CVSS [9.9](https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5) and [4.3](https://github.com/MariaDB/server/security/advisories/GHSA-fjrw-ffhw-j2cm)
+Today two security advisories have been posted for MariaDB with CVSS [9.9](https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5) and [4.3](https://github.com/MariaDB/server/security/advisories/GHSA-fjrw-ffhw-j2cm)
 
-When chained, these two bugs get full post-auth RCE on any MariaDb server for any user. The user needs no grants on any tables, the ability to login is sufficient to pwn the server. The 9.9 bug has existed in the codebase since **2003** when it was commited as [ebbc1dc13e7](https://github.com/MariaDB/server/commit/ebbc1dc13e7)
+When chained, these two bugs get full post-auth RCE on any MariaDB server for any user. The user needs no grants on any tables, the ability to login is sufficient to pwn the server. The 9.9 bug has existed in the codebase since **2003** when it was commited as [ebbc1dc13e7](https://github.com/MariaDB/server/commit/ebbc1dc13e7)
 
 These two bugs mark my first security bugs (the cve number is pending assignment), with several more in the pipelines on other projects pending disclosure.
 
@@ -26,9 +26,9 @@ If your MariaDB is one of the following versions. *Please* patch:
 
 # Timeline
 
-On Oct 8, I was poking at the MariaDb source code for a cybersecurity blue-team competition Hack@UCF hosts every year called [Horse Plinko](https://plinko.horse/)
+On Oct 8, I was poking at the MariaDB source code for a cybersecurity blue-team competition Hack@UCF hosts every year called [Horse Plinko](https://plinko.horse/)
 
-I got a poc working on Oct 9 and submitted to MariaDB's VDP. On Oct 30, commits landed on the MariaDB repo. The first release containing fixes landed on MariaDb 13.2.1 on Nov 17. The security team I have been corresponding with has been very engaged and responsive throughout this process.
+I got a poc working on Oct 9 and submitted to MariaDB's VDP. On Oct 30, commits landed on the MariaDB repo. The first release containing fixes landed on MariaDB 13.2.1 on Nov 17. The security team I have been corresponding with has been very engaged and responsive throughout this process.
 
 # Writeup
 
@@ -270,6 +270,6 @@ So, we must do that to safely stop our clobbered connection and then return to w
   A WebM video should be here.
 </video>
 
-This gives stable, post-auth shell execution on a mariadb connection.
+This gives stable, post-auth shell execution on a MariaDB connection.
 
 More to come! Stay tuned :)
