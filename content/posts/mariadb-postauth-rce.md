@@ -59,7 +59,7 @@ This is a compliment to LPAD which pads from the opposite direction.
 
 ## The Overflow
 
-`sql/item_strfunc.cc` contains RPAD() performs character counting, buffer sizing, and padding operations.
+`sql/item_strfunc.cc` contains RPAD(). RPAD performs character counting, buffer sizing, and padding operations.
 
 The character encoding is taken from the character-set metadata from statement preparation, not evaluation time
 ```C
