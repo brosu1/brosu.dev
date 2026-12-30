@@ -46,10 +46,10 @@ Example
 
 Turns into:
 ```
-This___
-is_____
-an_____
-Example
+This____
+is______
+an______
+Example_
 ```
 
 When you RPAD each line with `RPAD(row, 8, '_')`.
@@ -61,7 +61,7 @@ This is a compliment to LPAD which pads from the opposite direction.
 
 `sql/item_strfunc.cc` contains RPAD() performs character counting, buffer sizing, and padding operations.
 
-The character encoding is taken from the character-set metadata from satement preparation, not evaluation time
+The character encoding is taken from the character-set metadata from statement preparation, not evaluation time
 ```C
 String *res= args[0]->val_str(str);
 String *rpad= arg_count == 2 ? &pad_str : args[2]->val_str(&pad_str);
